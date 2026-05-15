@@ -1,0 +1,67 @@
+/* MatchScoreCard — dark theme */
+.msc-card {
+  background: #1a1a24; border-radius: 12px; border: 1px solid #2a2a38;
+  padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.3); transition: border-color .2s;
+}
+.msc-card:hover { border-color: rgba(124,92,252,.35); }
+
+.msc-top { display: flex; gap: 12px; align-items: flex-start; }
+
+.msc-img {
+  width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+}
+.msc-img--placeholder {
+  background: #22222e; display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+
+.msc-info { flex: 1; }
+.msc-name { font-size: 14px; font-weight: 700; color: #f0f0ff; margin: 0 0 5px; }
+.msc-meta { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+
+.msc-chip {
+  font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+  background: #22222e; color: #9090b0;
+}
+
+.msc-location, .msc-date { font-size: 11px; color: #55556a; margin: 2px 0; }
+
+/* Confidence ring */
+.conf-ring {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 2.5px solid var(--ring-color);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.conf-ring__score { font-size: 15px; font-weight: 900; color: var(--ring-color); line-height: 1; }
+.conf-ring__label { font-size: 8px; font-weight: 700; color: var(--ring-color); }
+
+/* Expand */
+.msc-expand-btn {
+  width: 100%; background: none; border: none; font-size: 11px;
+  color: #7c5cfc; cursor: pointer; padding: 5px 0; text-align: left; font-family: inherit;
+}
+
+/* Breakdown */
+.msc-breakdown { display: flex; flex-direction: column; gap: 5px; padding: 6px 0; }
+.score-bar { display: flex; align-items: center; gap: 8px; }
+.score-bar__label { font-size: 10px; color: #55556a; width: 56px; flex-shrink: 0; }
+.score-bar__track {
+  flex: 1; height: 5px; background: #22222e; border-radius: 999px; overflow: hidden;
+}
+.score-bar__fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+.score-bar__val { font-size: 10px; color: #9090b0; width: 28px; text-align: right; }
+
+/* Actions */
+.msc-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+.msc-btn {
+  flex: 1; padding: 8px; border-radius: 8px; border: none;
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; font-family: inherit;
+}
+.msc-btn--claim { background: #7c5cfc; color: #fff; }
+.msc-btn--claim:hover { background: #5a3de8; }
+.msc-btn--dismiss { background: #22222e; color: #9090b0; }
+.msc-btn--dismiss:hover { background: #2a2a38; color: #c0c0d8; }
+
+@media (max-width: 480px) {
+  .msc-top { flex-wrap: wrap; }
+}

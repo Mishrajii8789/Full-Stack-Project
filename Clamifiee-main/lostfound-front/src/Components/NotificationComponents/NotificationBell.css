@@ -1,0 +1,66 @@
+.nb-wrapper { position: relative; }
+
+.nb-bell {
+  background: none; border: none; font-size: 18px; cursor: pointer;
+  position: relative; padding: 6px; border-radius: 8px; transition: background .15s;
+}
+.nb-bell:hover { background: #1a1a24; }
+
+.nb-badge {
+  position: absolute; top: 0; right: 0;
+  background: #ff5c5c; color: #fff; font-size: 9px; font-weight: 800;
+  min-width: 15px; height: 15px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 3px; border: 2px solid #0a0a0f;
+}
+
+.nb-panel {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  width: 320px; background: #111118; border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.6); border: 1px solid #2a2a38;
+  z-index: 200; animation: nb-in .2s ease-out; overflow: hidden;
+}
+@keyframes nb-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.nb-panel-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; border-bottom: 1px solid #1e1e28;
+}
+.nb-panel-title { font-size: 13px; font-weight: 800; color: #f0f0ff; }
+
+.nb-mark-all {
+  background: none; border: none; font-size: 11px;
+  color: #7c5cfc; cursor: pointer; font-weight: 600; font-family: inherit;
+}
+.nb-mark-all:hover { text-decoration: underline; }
+
+.nb-list { max-height: 340px; overflow-y: auto; }
+.nb-list::-webkit-scrollbar { width: 4px; }
+.nb-list::-webkit-scrollbar-thumb { background: #2a2a38; border-radius: 999px; }
+
+.nb-empty { padding: 24px; text-align: center; font-size: 13px; color: #55556a; }
+
+.nb-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 11px 14px; border-bottom: 1px solid #1a1a24;
+  cursor: pointer; transition: background .15s;
+}
+.nb-item:hover { background: #1a1a24; }
+.nb-item--unread { background: rgba(124,92,252,.06); }
+
+.nb-item-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.nb-item-body { flex: 1; }
+.nb-item-msg  { font-size: 12px; color: #c0c0d8; margin: 0 0 3px; line-height: 1.4; }
+.nb-item-time { font-size: 10px; color: #55556a; }
+
+.nb-item-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #7c5cfc; flex-shrink: 0; margin-top: 5px;
+}
+
+@media (max-width: 480px) {
+  .nb-panel { width: calc(100vw - 32px); right: -8px; }
+}

@@ -1,0 +1,59 @@
+/* Hide default cursor on pages that use CustomCursor */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+/* ── Dot — small filled circle, instant follow ── */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a78bfa;
+  pointer-events: none;
+  z-index: 99999;
+  /* offset so center of dot is at cursor tip */
+  margin-left: -4px;
+  margin-top: -4px;
+  transition: width .15s, height .15s, background .15s, margin .15s;
+  box-shadow: 0 0 8px rgba(167,139,250,.8);
+}
+
+.cursor-dot--hover {
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  background: #fff;
+  box-shadow: 0 0 14px rgba(124,92,252,1);
+}
+
+/* ── Ring — larger outline circle, lagged follow ── */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(124,92,252,.6);
+  pointer-events: none;
+  z-index: 99998;
+  /* offset so center of ring is at cursor */
+  margin-left: -18px;
+  margin-top: -18px;
+  transition: width .2s, height .2s, border-color .2s, margin .2s, opacity .2s;
+  background: rgba(124,92,252,.04);
+}
+
+.cursor-ring--hover {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: rgba(167,139,250,.9);
+  background: rgba(124,92,252,.08);
+}

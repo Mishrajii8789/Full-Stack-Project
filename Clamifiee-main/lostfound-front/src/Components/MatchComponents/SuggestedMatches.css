@@ -1,0 +1,26 @@
+.sm-loading, .sm-empty {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; padding: 28px; color: #55556a; font-size: 13px;
+}
+.sm-spinner {
+  width: 26px; height: 26px; border: 3px solid #2a2a38;
+  border-top-color: #7c5cfc; border-radius: 50%; animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.sm-empty__icon { font-size: 28px; }
+.sm-container { display: flex; flex-direction: column; gap: 10px; }
+.sm-header { display: flex; align-items: center; justify-content: space-between; }
+.sm-title { font-size: 14px; font-weight: 700; color: #f0f0ff; margin: 0; }
+.sm-count {
+  font-size: 11px; font-weight: 700; color: #a78bfa;
+  background: rgba(124,92,252,.12); padding: 2px 9px; border-radius: 999px;
+}
+.sm-list { display: flex; flex-direction: column; gap: 10px; }
+
+.sm-refresh-btn {
+  background: rgba(124,92,252,.1); border: 1px solid rgba(124,92,252,.2);
+  border-radius: 7px; padding: 5px 12px; font-size: 11px; font-weight: 600;
+  color: #a78bfa; cursor: pointer; transition: background .15s; font-family: inherit;
+}
+.sm-refresh-btn:hover { background: rgba(124,92,252,.2); }
+.sm-refresh-btn--small { padding: 3px 8px; font-size: 12px; }

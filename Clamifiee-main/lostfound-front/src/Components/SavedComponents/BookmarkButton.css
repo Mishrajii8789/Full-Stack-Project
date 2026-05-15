@@ -1,0 +1,7 @@
+.bookmark-btn {
+  background: none; border: none; font-size: 16px; cursor: pointer;
+  padding: 4px; border-radius: 6px; transition: transform .15s, background .15s; line-height: 1;
+}
+.bookmark-btn:hover { background: rgba(255,255,255,.08); transform: scale(1.15); }
+.bookmark-btn--active { filter: drop-shadow(0 0 4px rgba(245,166,35,.6)); }
+.bookmark-btn:disabled { opacity: .4; cursor: not-allowed; }

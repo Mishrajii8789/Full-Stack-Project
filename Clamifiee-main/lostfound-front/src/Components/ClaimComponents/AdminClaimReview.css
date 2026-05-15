@@ -1,0 +1,105 @@
+.acr-loading, .acr-empty { padding: 28px; text-align: center; color: #55556a; font-size: 13px; }
+
+.acr-layout {
+  display: grid; grid-template-columns: 280px 1fr;
+  gap: 0; min-height: 480px;
+  border: 1px solid #2a2a38; border-radius: 14px; overflow: hidden;
+}
+
+/* List panel */
+.acr-list {
+  border-right: 1px solid #2a2a38; background: #0d0d14;
+  overflow-y: auto; display: flex; flex-direction: column;
+}
+.acr-list::-webkit-scrollbar { width: 4px; }
+.acr-list::-webkit-scrollbar-thumb { background: #2a2a38; border-radius: 999px; }
+
+.acr-list-title {
+  font-size: 12px; font-weight: 800; color: #f0f0ff;
+  padding: 14px 16px; border-bottom: 1px solid #1e1e28;
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+
+.acr-badge {
+  background: #ff5c5c; color: #fff; font-size: 10px;
+  padding: 1px 6px; border-radius: 999px;
+}
+
+.acr-item {
+  padding: 12px 14px; border-bottom: 1px solid #1e1e28;
+  cursor: pointer; transition: background .15s;
+}
+.acr-item:hover { background: #1a1a24; }
+.acr-item--active { background: rgba(124,92,252,.1); border-left: 2px solid #7c5cfc; }
+
+.acr-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.acr-item-id   { font-size: 12px; font-weight: 700; color: #f0f0ff; }
+.acr-item-status { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+.acr-item-status--pending { background: rgba(245,166,35,.12); color: #f5a623; }
+.acr-item-info { font-size: 11px; color: #9090b0; margin: 2px 0; }
+.acr-item-date { font-size: 10px; color: #55556a; margin: 4px 0 0; }
+
+/* Detail panel */
+.acr-detail { padding: 18px; overflow-y: auto; background: #111118; }
+.acr-detail-empty {
+  height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px; color: #55556a; font-size: 13px;
+}
+.acr-detail-empty span { font-size: 28px; }
+
+.acr-detail-header { margin-bottom: 14px; }
+.acr-detail-header h3 { font-size: 16px; font-weight: 800; color: #f0f0ff; margin: 0 0 7px; }
+.acr-detail-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #55556a; }
+
+.acr-section { margin-bottom: 18px; }
+.acr-section-title {
+  font-size: 10px; font-weight: 800; color: #7c5cfc;
+  text-transform: uppercase; letter-spacing: .06em;
+  margin: 0 0 9px; padding-bottom: 6px; border-bottom: 1px solid #1e1e28;
+}
+.acr-none { font-size: 12px; color: #55556a; }
+
+.acr-answer {
+  background: #1a1a24; border-radius: 8px; padding: 9px 12px;
+  margin-bottom: 7px; display: flex; flex-direction: column; gap: 3px;
+}
+.acr-answer-q { font-size: 10px; color: #55556a; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.acr-answer-a { font-size: 13px; color: #f0f0ff; }
+
+.acr-proofs { display: flex; flex-wrap: wrap; gap: 9px; }
+.acr-proof-thumb {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px; border: 1px solid #2a2a38; border-radius: 9px;
+  text-decoration: none; color: #9090b0; font-size: 10px;
+  transition: background .15s; min-width: 72px;
+}
+.acr-proof-thumb:hover { background: #1a1a24; }
+.acr-proof-icon { font-size: 22px; }
+.acr-proof-type { font-weight: 700; color: #a78bfa; }
+.acr-proof-name { color: #55556a; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.acr-note {
+  width: 100%; border: 1px solid #2a2a38; border-radius: 8px;
+  padding: 9px 12px; font-size: 13px; font-family: inherit;
+  resize: vertical; margin-bottom: 10px; box-sizing: border-box;
+  background: #1a1a24; color: #f0f0ff;
+}
+.acr-note:focus { outline: none; border-color: #7c5cfc; }
+.acr-note::placeholder { color: #55556a; }
+
+.acr-actions { display: flex; gap: 10px; }
+.acr-btn {
+  flex: 1; padding: 10px; border-radius: 9px; border: none;
+  font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; font-family: inherit;
+}
+.acr-btn--approve { background: #10d98a; color: #000; }
+.acr-btn--approve:hover:not(:disabled) { background: #0bbf7a; }
+.acr-btn--reject  { background: rgba(255,92,92,.15); color: #ff5c5c; border: 1px solid rgba(255,92,92,.25); }
+.acr-btn--reject:hover:not(:disabled)  { background: rgba(255,92,92,.25); }
+.acr-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+@media (max-width: 768px) {
+  .acr-layout { grid-template-columns: 1fr; }
+  .acr-list { max-height: 240px; }
+}

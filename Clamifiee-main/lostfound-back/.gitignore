@@ -1,0 +1,27 @@
+# Maven build output — contains large .jar files
+target/
+
+# Uploaded files — user content, never in git
+uploads/
+
+# IDE files
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+
+# Compiled classes
+*.class
+*.jar
+*.war
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+test.txt
